@@ -38,11 +38,38 @@ export async function getAssistantResponse(
   prompt: string,
   state?: EventState
 ): Promise<string> {
-  await new Promise(resolve => setTimeout(resolve, 600 + Math.random() * 400));
-
   const tone = state?.profile?.uiTone || 'professional';
   const prefix = personalityPrefixes[tone] || '';
   const mode = state?.mode || 'Conference';
+
+  const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
+  if (apiKey && apiKey !== "YOUR_GEMINI_API_KEY") {
+    try {
+      const { GoogleGenerativeAI } = await import("@google/generative-ai");
+      const genAI = new GoogleGenerativeAI(apiKey);
+      const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+      
+      const systemPrompt = `
+        You are the PulseArena AI assistant for a ${mode} event. Your personality is ${tone}.
+        Current Event State Context:
+        - Crowd Density: ${state?.crowdDensity}%
+        - Active Anomalies: ${state?.zones?.filter(z => z.isAnomaly).map(z => z.name).join(', ') || 'None'}
+        - Budget Used: $${state?.eventDetails?.spent} / $${state?.eventDetails?.budget}
+        
+        User Prompt: "${prompt}"
+        
+        Provide a helpful, concise response (max 3 sentences). Do not use markdown.
+      `;
+      
+      const result = await model.generateContent(systemPrompt);
+      return `${prefix}${result.response.text().trim()}`;
+    } catch (e) {
+      console.error("Gemini API Error in getAssistantResponse:", e);
+      // Fallback to mock logic
+    }
+  }
+
+  await new Promise(resolve => setTimeout(resolve, 600 + Math.random() * 400));
 
   const lower = prompt.toLowerCase();
 
