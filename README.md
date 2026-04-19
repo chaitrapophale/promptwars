@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PulseArena 🎟️
 
-## Getting Started
+**PulseArena** is a next-generation, AI-powered event management platform designed to provide a seamless, human-centered experience for event attendees, managers, and operational workers. Built with a premium glassmorphism aesthetic and real-time synchronization, PulseArena transforms how large-scale events are orchestrated.
 
-First, run the development server:
+![PulseArena Concept](public/globe.svg) <!-- Replace with actual screenshot later -->
 
+## 🌟 Features
+
+PulseArena uses a role-based architecture to deliver tailored experiences:
+
+### 📱 For Attendees
+* **Smart Navigation & Seating**: Interactive venue maps (powered by Google Maps API) with live seating availability.
+* **Real-Time Crowd Intelligence**: Live heatmaps and dynamic routing suggestions to avoid congestion.
+* **Interactive Venue Services**: Dedicated panels for Food, Parking, Washrooms, and Medical assistance with live updates.
+* **AI Event Assistant**: A conversational AI that understands event context, crowd levels, and user intent to provide instant help.
+
+### 🧠 For Managers (Command Center)
+* **Live Status Dashboard**: Real-time crowd density monitoring and active alert tracking.
+* **Proactive Insights**: AI-driven suggestions for staff reallocation based on crowd patterns and task completion rates.
+* **Logistics & Budgeting**: Vendor management and real-time budget utilization tracking.
+* **Emergency Protocols**: One-click global emergency activation with child safety zone toggles.
+
+### 🛠️ For Workers (Operations Hub)
+* **Real-Time Task Sync**: Dynamic task assignment and completion tracking.
+* **Emergency Override UI**: Immediate visual alerts and protocol instructions during critical situations.
+
+## 🛠️ Technology Stack
+
+* **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
+* **Language**: TypeScript
+* **Styling**: Tailwind CSS (with custom Glassmorphism themes)
+* **Mapping**: Google Maps API v2
+* **Backend/State**: React Context (Real-time simulated, ready for Firebase)
+* **AI Integration**: Google Generative AI (Gemini)
+
+## 🚀 Deployment (Google Cloud Run Ready)
+
+PulseArena is optimized for containerized deployment on Google Cloud Run (GCR). 
+
+### Prerequisites
+* Docker installed locally.
+* Google Cloud CLI (`gcloud`) configured.
+
+### Local Build & Run
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Install dependencies
+npm install
+
+# Build the standalone production version
+npm run build
+
+# Start the production server
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Docker Deployment
+The project includes a multi-stage `Dockerfile` optimized for Next.js.
+```bash
+# Build the Docker image
+docker build -t pulsearena .
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+# Run the container locally
+docker run -p 3000:3000 pulsearena
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ⚙️ Environment Variables
 
-## Learn More
+Copy the `.env.example` to `.env.local` and configure your API keys:
+```env
+NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=your_google_maps_api_key_here
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 🤝 Contributing
+Contributions, issues, and feature requests are welcome! 
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📝 License
+This project is open-source and available under the MIT License.
